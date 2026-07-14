@@ -5,7 +5,7 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
 
 ## Phase 0 – Fundament
 
-- [ ] 0.1 Next.js 14 Projekt mit TypeScript, Tailwind, ESLint, Prettier initialisieren;
+- [x] 0.1 Next.js 14 Projekt mit TypeScript, Tailwind, ESLint, Prettier initialisieren;
       Ordnerstruktur laut CLAUDE.md anlegen; erster Commit
 - [ ] 0.2 Supabase-Projekt verbinden: `.env.local` anlegen (Anleitung geben, welche Keys
       der Projektinhaber wo im Supabase-Dashboard findet), Supabase-Clients in `src/lib/`
