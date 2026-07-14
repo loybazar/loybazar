@@ -7,8 +7,10 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
 
 - [x] 0.1 Next.js 14 Projekt mit TypeScript, Tailwind, ESLint, Prettier initialisieren;
       Ordnerstruktur laut CLAUDE.md anlegen; erster Commit
-- [ ] 0.2 Supabase-Projekt verbinden: `.env.local` anlegen (Anleitung geben, welche Keys
+- [x] 0.2 Supabase-Projekt verbinden: `.env.local` anlegen (Anleitung geben, welche Keys
       der Projektinhaber wo im Supabase-Dashboard findet), Supabase-Clients in `src/lib/`
+      (Hinweis: Supabase nutzt bereits das neue Key-Format `sb_publishable_...` /
+      `sb_secret_...` statt der alten JWTs)
 - [ ] 0.3 Erste Migration: profiles, categories, listings, listing_images, favorites,
       messages – inkl. aller Indizes, Trigger (updated_at, listings_count) und RLS-Policies
 - [ ] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
