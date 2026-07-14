@@ -18,7 +18,8 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       Zugriffstoken, siehe Notizen)
 - [x] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
       (als Migration `20260714121000_storage_buckets.sql`, ebenfalls noch nicht gepusht)
-- [ ] 0.5 Basis-Layout: Header, Footer, Farbthema, responsive Grundgerüst, deutsche Texte
+- [x] 0.5 Basis-Layout: Header, Footer, Farbthema, responsive Grundgerüst, deutsche Texte
+      (mit Playwright-Screenshot auf Desktop & Mobile geprüft)
 
 **Checkpoint: App startet, Datenbank steht, Layout sichtbar.**
 
@@ -79,3 +80,10 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
   manuell im Supabase Dashboard -> SQL Editor aus (in der Reihenfolge der Dateinamen).
 - Kategorien-Startwerte liegen in `supabase/seed.sql` (nur für lokale Entwicklung/Tests,
   kein Teil der Produktions-Migration).
+- **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
+  gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
+  in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.
+- **npm audit:** `next audit` zeigt aktuell 5 bekannte Schwachstellen in Next.js 14.2.35 /
+  transitiven Paketen (glob, postcss). Fix nur über Major-Upgrade auf Next.js 16 verfügbar
+  (`npm audit fix --force`) – das ist ein größerer, möglicherweise breaking Schritt und
+  wurde bewusst NICHT automatisch gemacht. Sollte bewusst als eigener Punkt geplant werden.
