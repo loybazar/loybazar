@@ -1,0 +1,67 @@
+# TASKS.md – Arbeitsplan loybazar
+
+Regeln: Immer nur EINEN Schritt umsetzen, erklären, committen, dann auf Freigabe warten.
+Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
+
+## Phase 0 – Fundament
+
+- [ ] 0.1 Next.js 14 Projekt mit TypeScript, Tailwind, ESLint, Prettier initialisieren;
+      Ordnerstruktur laut CLAUDE.md anlegen; erster Commit
+- [ ] 0.2 Supabase-Projekt verbinden: `.env.local` anlegen (Anleitung geben, welche Keys
+      der Projektinhaber wo im Supabase-Dashboard findet), Supabase-Clients in `src/lib/`
+- [ ] 0.3 Erste Migration: profiles, categories, listings, listing_images, favorites,
+      messages – inkl. aller Indizes, Trigger (updated_at, listings_count) und RLS-Policies
+- [ ] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
+- [ ] 0.5 Basis-Layout: Header, Footer, Farbthema, responsive Grundgerüst, deutsche Texte
+
+**Checkpoint: App startet, Datenbank steht, Layout sichtbar.**
+
+## Phase 1 – Auth & Profile
+
+- [ ] 1.1 Registrierung mit E-Mail-Verifizierung (Supabase Auth), deutsche Formulare
+      inkl. Validierung und Fehlermeldungen
+- [ ] 1.2 Login / Logout / Session-Handling (Middleware für geschützte Routen)
+- [ ] 1.3 Passwort-Reset-Flow
+- [ ] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
+- [ ] 1.5 Account-Löschung (Soft Delete)
+
+**Checkpoint: kompletter Auth-Flow manuell durchgetestet.**
+
+## Phase 2 – Anzeigen & Discovery
+
+- [ ] 2.1 Anzeige erstellen: Formular mit Validierung (Zod), Bild-Upload (max 10 Bilder,
+      5 MB, JPG/PNG/WEBP) mit Thumbnail-Generierung
+- [ ] 2.2 Anzeigen-Detailseite mit Bilder-Slider und View-Counter
+- [ ] 2.3 "Meine Anzeigen"-Dashboard: bearbeiten, löschen, als verkauft markieren
+- [ ] 2.4 Homepage: Grid, Pagination, Sortierung
+- [ ] 2.5 Suche mit Tippfehler-Toleranz (FTS + pg_trgm) und Debounce
+- [ ] 2.6 Filter-Panel (Kategorie, Preis, Ort, Zustand) – kombinierbar, URL-Parameter
+- [ ] 2.7 "Beliebt"-Sektion
+- [ ] 2.8 Favoriten: Herz-Button + Favoriten-Seite
+
+**Checkpoint: Kern-Marktplatz funktioniert Ende-zu-Ende.**
+
+## Phase 3 – Nachrichten, Admin & Härtung
+
+- [ ] 3.1 Nachrichten: Konversationen, Verlauf, Ungelesen-Indikator, Supabase Realtime
+- [ ] 3.2 Admin-Panel: Kennzahlen, Anzeigen-Moderation, User sperren (RLS + Rolle)
+- [ ] 3.3 Rate Limiting auf sensiblen Endpoints
+- [ ] 3.4 Security-Header, Cloudflare Turnstile bei Registrierung
+- [ ] 3.5 Sentry-Integration + Health-Check-Endpoint (`/api/health`)
+- [ ] 3.6 SEO: sitemap.xml, robots.txt, OpenGraph, strukturierte Daten
+- [ ] 3.7 Fehlerseiten (404, 500) im App-Design, deutsch
+
+## Phase 4 – Qualität & Launch
+
+- [ ] 4.1 E2E-Smoke-Tests mit Playwright: Registrierung, Login, Anzeige erstellen,
+      Suche, Nachricht senden
+- [ ] 4.2 Performance-Check (Lighthouse 90+), langsame Queries identifizieren
+- [ ] 4.3 GitHub Actions: Lint + Tests bei jedem Push
+- [ ] 4.4 Vercel-Deployment: Schritt-für-Schritt-Anleitung für den Projektinhaber
+      (Env-Variablen, Domain), Preview-Deployments
+- [ ] 4.5 Supabase-Produktion: Backups aktivieren, finale RLS-Prüfung aller Tabellen
+- [ ] 4.6 Abschluss-Review: offene Risiken und nächste Schritte dokumentieren
+
+## Notizen / Entscheidungen
+
+(Hier hält Claude Code wichtige Entscheidungen und offene Fragen fest.)
