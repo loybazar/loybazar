@@ -11,9 +11,13 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       der Projektinhaber wo im Supabase-Dashboard findet), Supabase-Clients in `src/lib/`
       (Hinweis: Supabase nutzt bereits das neue Key-Format `sb_publishable_...` /
       `sb_secret_...` statt der alten JWTs)
-- [ ] 0.3 Erste Migration: profiles, categories, listings, listing_images, favorites,
+- [x] 0.3 Erste Migration: profiles, categories, listings, listing_images, favorites,
       messages – inkl. aller Indizes, Trigger (updated_at, listings_count) und RLS-Policies
-- [ ] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
+      (lokal mit Docker-Supabase-Stack getestet: Trigger, Volltextsuche, Tippfehler-Toleranz
+      funktionieren; noch NICHT auf das echte Supabase-Projekt gepusht – dafür fehlt ein
+      Zugriffstoken, siehe Notizen)
+- [x] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
+      (als Migration `20260714121000_storage_buckets.sql`, ebenfalls noch nicht gepusht)
 - [ ] 0.5 Basis-Layout: Header, Footer, Farbthema, responsive Grundgerüst, deutsche Texte
 
 **Checkpoint: App startet, Datenbank steht, Layout sichtbar.**
@@ -67,3 +71,11 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
 ## Notizen / Entscheidungen
 
 (Hier hält Claude Code wichtige Entscheidungen und offene Fragen fest.)
+
+- **Offen (0.3/0.4):** Migrationen liegen in `supabase/migrations/` und sind lokal getestet,
+  aber noch nicht auf das echte Supabase-Projekt angewendet. Dafür braucht es entweder
+  (a) einen Supabase Personal Access Token (Dashboard -> Account -> Access Tokens), damit
+  Claude Code per CLI linken und pushen kann, oder (b) der Projektinhaber führt die SQL-Dateien
+  manuell im Supabase Dashboard -> SQL Editor aus (in der Reihenfolge der Dateinamen).
+- Kategorien-Startwerte liegen in `supabase/seed.sql` (nur für lokale Entwicklung/Tests,
+  kein Teil der Produktions-Migration).
