@@ -13,11 +13,10 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       `sb_secret_...` statt der alten JWTs)
 - [x] 0.3 Erste Migration: profiles, categories, listings, listing_images, favorites,
       messages – inkl. aller Indizes, Trigger (updated_at, listings_count) und RLS-Policies
-      (lokal mit Docker-Supabase-Stack getestet: Trigger, Volltextsuche, Tippfehler-Toleranz
-      funktionieren; noch NICHT auf das echte Supabase-Projekt gepusht – dafür fehlt ein
-      Zugriffstoken, siehe Notizen)
+      (lokal getestet und auf das echte Supabase-Projekt angewendet und verifiziert:
+      6 Tabellen, RLS überall aktiv)
 - [x] 0.4 Storage-Buckets anlegen (avatars, listings) inkl. Zugriffsregeln
-      (als Migration `20260714121000_storage_buckets.sql`, ebenfalls noch nicht gepusht)
+      (als Migration `20260714121000_storage_buckets.sql`, live im echten Projekt)
 - [x] 0.5 Basis-Layout: Header, Footer, Farbthema, responsive Grundgerüst, deutsche Texte
       (mit Playwright-Screenshot auf Desktop & Mobile geprüft)
 
@@ -73,13 +72,16 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
 
 (Hier hält Claude Code wichtige Entscheidungen und offene Fragen fest.)
 
-- **Offen (0.3/0.4):** Migrationen liegen in `supabase/migrations/` und sind lokal getestet,
-  aber noch nicht auf das echte Supabase-Projekt angewendet. Dafür braucht es entweder
-  (a) einen Supabase Personal Access Token (Dashboard -> Account -> Access Tokens), damit
-  Claude Code per CLI linken und pushen kann, oder (b) der Projektinhaber führt die SQL-Dateien
-  manuell im Supabase Dashboard -> SQL Editor aus (in der Reihenfolge der Dateinamen).
-- Kategorien-Startwerte liegen in `supabase/seed.sql` (nur für lokale Entwicklung/Tests,
-  kein Teil der Produktions-Migration).
+- **Erledigt (2026-07-15):** Beide Migrationen wurden mit einem vom Projektinhaber
+  bereitgestellten Supabase Personal Access Token per CLI auf das echte Projekt
+  (`dshlurtjyeukzfpufkyp`) gepusht und verifiziert (Tabellen, RLS, Buckets, Policies-Anzahl).
+  Die Kategorien-Startwerte aus `supabase/seed.sql` wurden ebenfalls einmalig ins echte
+  Projekt eingespielt, damit von Anfang an echte Kategorien vorhanden sind.
+- Für künftige Migrationen: Access Token liegt Claude Code für diese Session als
+  Umgebungsvariable vor (nicht im Repo gespeichert). Falls in einer neuen Session wieder
+  ein Push nötig ist, muss der Projektinhaber ggf. erneut einen Token bereitstellen.
+- Kategorien-Startwerte liegen weiterhin in `supabase/seed.sql` (Referenz für lokale
+  Entwicklung, kein Teil der eigentlichen Migrationskette).
 - **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
   gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
   in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.
