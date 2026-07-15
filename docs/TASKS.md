@@ -91,10 +91,12 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
   (`additional_redirect_urls` lokal / `uri_allow_list` remote) steht – sonst fällt Supabase
   still auf `site_url` zurück, OHNE Fehler, und unsere `/auth/callback`-Route würde nie
   aufgerufen. Lokal in `supabase/config.toml` bereits behoben (`http://localhost:3000/**`
-  ergänzt). **Auf dem echten Projekt ist `uri_allow_list` aktuell leer** – das muss noch
-  ergänzt werden, damit die E-Mail-Bestätigung in Produktion überhaupt funktioniert. Da das
-  eine sicherheitsrelevante Auth-Einstellung ist, wurde der Projektinhaber dazu gefragt,
-  bevor etwas geändert wird.
+  ergänzt). **Erledigt (2026-07-15):** `uri_allow_list` im echten Projekt wurde nach Rückfrage beim
+  Projektinhaber per Management API gezielt (nur dieses eine Feld) auf
+  `http://localhost:3000/**` gesetzt. Andere Auth-Einstellungen (E-Mail-Bestätigung aktiv,
+  site_url) blieben unverändert und wurden danach verifiziert.
+  **Für Vercel-Deployment (Schritt 4.4) merken:** die Produktions-Domain muss hier noch
+  ergänzt werden, sonst funktioniert die E-Mail-Bestätigung dort nicht.
 - **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
   gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
   in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.
