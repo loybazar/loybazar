@@ -40,7 +40,10 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       Passwort funktioniert. `/auth/callback` unterstützt jetzt einen `next`-Parameter mit
       Open-Redirect-Schutz, damit Bestätigung und Passwort-Reset auf unterschiedliche
       Zielseiten führen können)
-- [ ] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
+- [x] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
+      (`/profil` ist jetzt über die Middleware geschützt. Ende-zu-Ende getestet: Zugriff
+      ohne Login -> Redirect, Avatar-Upload + Felder speichern -> nach Reload persistiert.
+      Wichtiger Fund dabei, siehe Notizen: fehlende DB-GRANTs lokal)
 - [ ] 1.5 Account-Löschung (Soft Delete)
 
 **Checkpoint: kompletter Auth-Flow manuell durchgetestet.**
@@ -111,6 +114,18 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
   sollte vor Phase 4 ein eigener SMTP-Anbieter (z.B. Resend, Postmark) im Supabase Dashboard
   hinterlegt werden. Lokal in `supabase/config.toml` für einfacheres Testen bereits erhöht
   (nur lokal, betrifft NICHT das echte Projekt).
+- **Wichtiger Fund (1.4):** Beim Testen des Profil-Speicherns lokal kam ein
+  "permission denied for table profiles" (Code 42501) – KEIN RLS-Problem, sondern es
+  fehlten schlicht die Datenbank-Rechte (GRANTs) für die Rollen `anon`/`authenticated`.
+  Grund: Supabase Cloud vergibt diese GRANTs bisher automatisch bei neuen Tabellen
+  (bestätigt: auf dem echten Projekt waren sie vorhanden), der lokale CLI-Stack tut das
+  nicht. Supabase kündigt dieses automatische Verhalten zudem als veraltet an (siehe
+  `auto_expose_new_tables` in `supabase/config.toml`, geplante Abschaltung 2026-10-30).
+  Deshalb neue Migration `20260715100000_grants.sql` mit expliziten GRANTs für alle
+  Tabellen + `ALTER DEFAULT PRIVILEGES` für künftige Tabellen ergänzt und auf beide
+  Umgebungen angewendet (auf dem echten Projekt inhaltlich ein No-Op, da die Rechte dort
+  schon bestanden). RLS bleibt die eigentliche Sicherheitsschranke, das ändert sich
+  dadurch nicht.
 - **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
   gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
   in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.

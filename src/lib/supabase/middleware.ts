@@ -2,8 +2,8 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 // Pfade, die eine angemeldete Session voraussetzen. Wird in späteren Schritten
-// befüllt (z.B. /meine-anzeigen in 2.3, /profil/bearbeiten in 1.4).
-const PROTECTED_PATHS: string[] = [];
+// weiter befüllt (z.B. /meine-anzeigen in 2.3).
+const PROTECTED_PATHS: string[] = ['/profil'];
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });

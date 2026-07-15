@@ -34,7 +34,9 @@ export function UserNav({ email }: { email: string | null }) {
 
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span className="hidden text-muted-foreground sm:inline">{email}</span>
+      <Link href="/profil" className="hidden font-medium text-foreground hover:underline sm:inline">
+        {email}
+      </Link>
       <button
         type="button"
         onClick={handleLogout}
