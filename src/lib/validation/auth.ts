@@ -16,3 +16,14 @@ export const registerSchema = z
   });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+
+export const loginSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .min(1, 'Bitte gib deine E-Mail-Adresse ein.')
+    .email('Bitte gib eine gültige E-Mail-Adresse ein.'),
+  password: z.string().min(1, 'Bitte gib dein Passwort ein.'),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;

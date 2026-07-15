@@ -30,7 +30,11 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       mail -> Klick auf Link -> eingeloggt + Profil automatisch angelegt. Migration für
       Trigger ist live im echten Projekt. Offen: `uri_allow_list` im echten Projekt, siehe
       Notizen)
-- [ ] 1.2 Login / Logout / Session-Handling (Middleware für geschützte Routen)
+- [x] 1.2 Login / Logout / Session-Handling (Middleware für geschützte Routen)
+      (Middleware hält die Session aktuell; PROTECTED_PATHS ist noch leer und wird in
+      späteren Schritten befüllt. Ende-zu-Ende getestet: falsches Passwort -> Fehlermeldung,
+      richtiges Passwort -> Header zeigt E-Mail + Abmelden, Abmelden -> zurück zu
+      Anmelden/Registrieren)
 - [ ] 1.3 Passwort-Reset-Flow
 - [ ] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
 - [ ] 1.5 Account-Löschung (Soft Delete)

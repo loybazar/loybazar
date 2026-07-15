@@ -29,3 +29,33 @@ export async function registerUser(email: string, password: string) {
 
   return data;
 }
+
+function mapLoginError(message: string): string {
+  if (message.toLowerCase().includes('invalid login credentials')) {
+    return 'E-Mail-Adresse oder Passwort ist falsch.';
+  }
+  if (message.toLowerCase().includes('email not confirmed')) {
+    return 'Bitte bestätige zuerst deine E-Mail-Adresse. Wir haben dir einen Link geschickt.';
+  }
+  return 'Anmeldung fehlgeschlagen. Bitte versuche es später erneut.';
+}
+
+export async function loginUser(email: string, password: string) {
+  const supabase = createClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    throw new Error(mapLoginError(error.message));
+  }
+
+  return data;
+}
+
+export async function logoutUser() {
+  const supabase = createClient();
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    throw new Error('Abmelden fehlgeschlagen. Bitte versuche es erneut.');
+  }
+}
