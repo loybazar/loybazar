@@ -44,7 +44,17 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       (`/profil` ist jetzt über die Middleware geschützt. Ende-zu-Ende getestet: Zugriff
       ohne Login -> Redirect, Avatar-Upload + Felder speichern -> nach Reload persistiert.
       Wichtiger Fund dabei, siehe Notizen: fehlende DB-GRANTs lokal)
-- [ ] 1.5 Account-Löschung (Soft Delete)
+- [x] 1.5 Account-Löschung (Soft Delete)
+      (Profilseite hat einen "Konto löschen"-Bereich mit Bestätigungs-Dialog.
+      `deleteAccount()` setzt `deleted_at` auf der `profiles`-Zeile und loggt aus.
+      Wichtig: Supabase Auth selbst kennt `deleted_at` nicht und würde einen erneuten
+      Login weiterhin zulassen – deshalb prüft `loginUser()` nach erfolgreichem
+      Auth-Login zusätzlich `deleted_at` auf dem eigenen Profil (per RLS für den
+      eigenen User trotz Soft-Delete lesbar) und loggt sofort wieder aus, falls gesetzt.
+      Gegen den lokalen Supabase-Stack end-to-end verifiziert: Login vor Löschung ok,
+      Soft-Delete setzt `deleted_at`, danach lässt Supabase Auth den Login-Versuch technisch
+      zu, aber unsere Anwendungslogik erkennt das gelöschte Profil und beendet die Session
+      sofort wieder.)
 
 **Checkpoint: kompletter Auth-Flow manuell durchgetestet.**
 

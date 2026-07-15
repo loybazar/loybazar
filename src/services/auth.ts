@@ -48,6 +48,17 @@ export async function loginUser(email: string, password: string) {
     throw new Error(mapLoginError(error.message));
   }
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('deleted_at')
+    .eq('id', data.user.id)
+    .single();
+
+  if (profile?.deleted_at) {
+    await supabase.auth.signOut();
+    throw new Error('Dieses Konto wurde gelöscht.');
+  }
+
   return data;
 }
 

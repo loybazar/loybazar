@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ProfileForm } from '@/components/profile/ProfileForm';
+import { DeleteAccountSection } from '@/components/profile/DeleteAccountSection';
 
 export const metadata: Metadata = {
   title: 'Mein Profil – loybazar',
@@ -44,6 +45,8 @@ export default async function ProfilPage() {
           }}
         />
       </div>
+
+      <DeleteAccountSection userId={user.id} />
     </div>
   );
 }

@@ -62,3 +62,17 @@ export async function uploadAvatar(userId: string, file: File): Promise<string> 
 
   return avatarUrl;
 }
+
+export async function deleteAccount(userId: string) {
+  const supabase = createClient();
+  const { error } = await supabase
+    .from('profiles')
+    .update({ deleted_at: new Date().toISOString() })
+    .eq('id', userId);
+
+  if (error) {
+    throw new Error('Konto konnte nicht gelöscht werden. Bitte versuche es später erneut.');
+  }
+
+  await supabase.auth.signOut();
+}
