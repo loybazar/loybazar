@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { loginSchema } from '@/lib/validation/auth';
 import { loginUser } from '@/services/auth';
@@ -74,6 +75,12 @@ export function LoginForm() {
           className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-foreground"
         />
         {fieldErrors.password && <p className="mt-1 text-sm text-red-600">{fieldErrors.password}</p>}
+        <Link
+          href="/passwort-vergessen"
+          className="mt-1 inline-block text-sm font-medium text-primary hover:underline"
+        >
+          Passwort vergessen?
+        </Link>
       </div>
 
       {formError && <p className="text-sm text-red-600">{formError}</p>}

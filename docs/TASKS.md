@@ -35,7 +35,11 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
       späteren Schritten befüllt. Ende-zu-Ende getestet: falsches Passwort -> Fehlermeldung,
       richtiges Passwort -> Header zeigt E-Mail + Abmelden, Abmelden -> zurück zu
       Anmelden/Registrieren)
-- [ ] 1.3 Passwort-Reset-Flow
+- [x] 1.3 Passwort-Reset-Flow
+      (Ende-zu-Ende getestet: Anfrage -> Mail -> Link -> neues Passwort -> Login mit neuem
+      Passwort funktioniert. `/auth/callback` unterstützt jetzt einen `next`-Parameter mit
+      Open-Redirect-Schutz, damit Bestätigung und Passwort-Reset auf unterschiedliche
+      Zielseiten führen können)
 - [ ] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
 - [ ] 1.5 Account-Löschung (Soft Delete)
 
@@ -101,6 +105,12 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
   site_url) blieben unverändert und wurden danach verifiziert.
   **Für Vercel-Deployment (Schritt 4.4) merken:** die Produktions-Domain muss hier noch
   ergänzt werden, sonst funktioniert die E-Mail-Bestätigung dort nicht.
+- **Für später merken (1.3):** Supabase begrenzt E-Mails (Bestätigung, Passwort-Reset) auf
+  eine geringe Anzahl pro Stunde, solange kein eigener SMTP-Server hinterlegt ist (Standard-
+  Limit, auch auf dem echten Projekt). Für den MVP okay, aber bei echtem Nutzerverkehr
+  sollte vor Phase 4 ein eigener SMTP-Anbieter (z.B. Resend, Postmark) im Supabase Dashboard
+  hinterlegt werden. Lokal in `supabase/config.toml` für einfacheres Testen bereits erhöht
+  (nur lokal, betrifft NICHT das echte Projekt).
 - **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
   gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
   in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.

@@ -59,3 +59,25 @@ export async function logoutUser() {
     throw new Error('Abmelden fehlgeschlagen. Bitte versuche es erneut.');
   }
 }
+
+export async function requestPasswordReset(email: string) {
+  const supabase = createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/auth/callback?next=/passwort-zuruecksetzen`,
+  });
+
+  if (error) {
+    throw new Error('Anfrage fehlgeschlagen. Bitte versuche es später erneut.');
+  }
+}
+
+export async function updatePassword(newPassword: string) {
+  const supabase = createClient();
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+
+  if (error) {
+    throw new Error(
+      'Passwort konnte nicht aktualisiert werden. Bitte fordere einen neuen Link an.',
+    );
+  }
+}
