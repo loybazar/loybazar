@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+export const registerSchema = z
+  .object({
+    email: z
+      .string()
+      .trim()
+      .min(1, 'Bitte gib deine E-Mail-Adresse ein.')
+      .email('Bitte gib eine gültige E-Mail-Adresse ein.'),
+    password: z.string().min(8, 'Das Passwort muss mindestens 8 Zeichen lang sein.'),
+    passwordConfirm: z.string(),
+  })
+  .refine((data) => data.password === data.passwordConfirm, {
+    message: 'Die Passwörter stimmen nicht überein.',
+    path: ['passwordConfirm'],
+  });
+
+export type RegisterInput = z.infer<typeof registerSchema>;

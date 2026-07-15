@@ -24,8 +24,12 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
 
 ## Phase 1 – Auth & Profile
 
-- [ ] 1.1 Registrierung mit E-Mail-Verifizierung (Supabase Auth), deutsche Formulare
+- [x] 1.1 Registrierung mit E-Mail-Verifizierung (Supabase Auth), deutsche Formulare
       inkl. Validierung und Fehlermeldungen
+      (Ende-zu-Ende gegen lokalen Supabase-Stack getestet: Registrierung -> Bestätigungs-
+      mail -> Klick auf Link -> eingeloggt + Profil automatisch angelegt. Migration für
+      Trigger ist live im echten Projekt. Offen: `uri_allow_list` im echten Projekt, siehe
+      Notizen)
 - [ ] 1.2 Login / Logout / Session-Handling (Middleware für geschützte Routen)
 - [ ] 1.3 Passwort-Reset-Flow
 - [ ] 1.4 Profilseite: anzeigen + bearbeiten, Avatar-Upload
@@ -82,6 +86,15 @@ Erledigte Schritte abhaken ([x]) und ggf. mit kurzer Notiz versehen.
   ein Push nötig ist, muss der Projektinhaber ggf. erneut einen Token bereitstellen.
 - Kategorien-Startwerte liegen weiterhin in `supabase/seed.sql` (Referenz für lokale
   Entwicklung, kein Teil der eigentlichen Migrationskette).
+- **Wichtiger Fund (1.1):** Beim lokalen Testen des Bestätigungs-Links ist aufgefallen,
+  dass Supabase Auth eine `redirect_to`-URL nur akzeptiert, wenn sie in der Zulassungsliste
+  (`additional_redirect_urls` lokal / `uri_allow_list` remote) steht – sonst fällt Supabase
+  still auf `site_url` zurück, OHNE Fehler, und unsere `/auth/callback`-Route würde nie
+  aufgerufen. Lokal in `supabase/config.toml` bereits behoben (`http://localhost:3000/**`
+  ergänzt). **Auf dem echten Projekt ist `uri_allow_list` aktuell leer** – das muss noch
+  ergänzt werden, damit die E-Mail-Bestätigung in Produktion überhaupt funktioniert. Da das
+  eine sicherheitsrelevante Auth-Einstellung ist, wurde der Projektinhaber dazu gefragt,
+  bevor etwas geändert wird.
 - **Rechtliches (später einplanen):** Für eine österreichische Website ist ein Impressum
   gesetzlich verpflichtend (§5 ECG), dazu eine Datenschutzerklärung (DSGVO). Noch nicht
   in TASKS.md als eigener Punkt – sollte vor dem echten Launch (Phase 4) ergänzt werden.
